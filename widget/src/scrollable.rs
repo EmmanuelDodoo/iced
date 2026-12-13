@@ -121,9 +121,15 @@ where
         }
     }
 
-    /// Makes the [`Scrollable`] scroll horizontally, with default [`Scrollbar`] settings.
+    /// Makes the [`Scrollable`] scroll horizontally, with the pre-existing [`Scrollbar`].
     pub fn horizontal(self) -> Self {
-        self.direction(Direction::Horizontal(Scrollbar::default()))
+        let bar = match self.direction {
+            Direction::Vertical(bar) => bar,
+            Direction::Horizontal(bar) => bar,
+            Direction::Both { horizontal, .. } => horizontal,
+        };
+
+        self.direction(Direction::Horizontal(bar))
     }
 
     /// Sets the [`Direction`] of the [`Scrollable`].
